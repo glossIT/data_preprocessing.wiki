@@ -38,3 +38,30 @@ The webpage should now be visible.
 ### 2. docker-compose.override.yaml
 
 For container restarting options, as well as container healthchecks, there is a docker-compose.override.yaml [here](https://github.com/glossIT/data_preprocessing/tree/main/LanScriptorium_Necessities/DockerFiles)
+
+## Data Restore
+
+### PostgreSQL
+- PostgreSQL Container must be running!
+- best is to only start the postgres container--> `docker compose up -d db`
+- Copy the backup folder of the dump into the container
+`docker cp /disk/backup/escriptorium/postgres/escriptorium.dump.xz escriptorium-db-1:/tmp/`
+- change to postgres container `docker exec -it escriptorium-db-1 bash`
+
+```
+cd /tmp && xz -d escriptorium.dump.xz
+su postgres
+dropdb escriptorium
+createdb escriptorium
+psql -d escriptorium -f /tmp/escriptorium.dump
+``` 
+
+## Escriptorium Media Folder 
+- must be opened as root -->  `sudo`
+- copy data from backup disk to container 
+- `cp -r /disk/backup/escriptorium/media/escriptorium_media/_data /var/lib/docker/volumes/escriptorium_media`
+
+
+## Restart everything
+`docker compose down`
+`docker compose up -d`
