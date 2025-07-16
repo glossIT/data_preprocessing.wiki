@@ -27,5 +27,5 @@ Image Folder Filestructure:
 `{SFS-PATH}` <br/>
 ` |----{Projectfolder}` <br/>
 `      |------IMG` <br/>
-`             |------{MS-Abbr}`
+`             |------{MS-Abbr}` <br/>
 `                    |---------*.jpg`
