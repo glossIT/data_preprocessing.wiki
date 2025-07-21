@@ -1,5 +1,7 @@
 ## Folder Content
 
+### Manuscript Data
+
 The DATA Folder contains the Manuscript XML after the necessary first transformation step. This XML is stored inside a dedicated folder, with the Manuscript Abbrevation as Foldername.
 
 E.G. 
@@ -29,3 +31,7 @@ Image Folder Filestructure:
 `      |------IMG` <br/>
 `             |------{MS-Abbr}` <br/>
 `                    |---------*.jpg`
+
+### Glossit Data
+
+The Repositoriy also contains a folder named lists, where all necessary lists (also for the frameworks) are stored. 
